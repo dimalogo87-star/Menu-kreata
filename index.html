@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menú Kreata</title>
+  <style>
+    body { margin: 0; background: #111; color: #fff; font-family: system-ui, sans-serif; }
+    .bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; justify-content: center; padding: 10px; background: rgba(17,17,17,.92); backdrop-filter: blur(6px); }
+    button { border: 1px solid #555; background: #222; color: #fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+    button.active { background: #fff; color: #111; border-color: #fff; font-weight: 600; }
+    .pages { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; }
+    img { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button id="btn-es" class="active" onclick="setLang('es')">Español</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+  <main id="pages" class="pages"></main>
+  <script>
+    const PAGES = {
+      es: ["menu-es-1.jpg", "menu-es-2.jpg"],
+      en: []
+    };
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      const container = document.getElementById("pages");
+      container.innerHTML = "";
+      (PAGES[lang] || []).forEach((src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.loading = "lazy";
+        img.alt = "Menú Kreata";
+        container.appendChild(img);
+      });
+    }
+    setLang("es");
+  </script>
+</body>
+</html>
